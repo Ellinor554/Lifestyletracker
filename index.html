@@ -16,7 +16,7 @@
             --bg-main: #E3E1D9;
             --text-dark: #4A443F;
             --white: #FFFFFF;
-            --color-period: #F2D1D1;
+            --color-period: #E8D3C9; /* Uppdaterad till rosabeige */
             --color-ovulation: #D1F2D1;
         }
 
@@ -48,38 +48,46 @@
             position: relative;
         }
 
-        /* Mens-dekal i hörnet */
+        /* Mens-dekal - Mer kvadratisk och kompakt */
         .period-sticker {
             position: absolute;
-            top: 15px;
-            left: 15px;
+            top: 10px;
+            left: 10px;
             background: var(--color-period);
-            padding: 8px 12px;
+            width: 65px;
+            height: 65px;
             border-radius: 12px;
             box-shadow: 3px 3px 6px #d1cfc7;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 8px;
+            justify-content: center;
+            text-align: center;
             cursor: pointer;
             z-index: 10;
             border: 1px solid rgba(255,255,255,0.3);
+            padding: 5px;
         }
 
         .period-sticker-info {
             display: flex;
             flex-direction: column;
+            align-items: center;
         }
 
         .period-sticker-label {
-            font-size: 0.5rem;
+            font-size: 0.45rem;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            opacity: 0.7;
+            opacity: 0.8;
+            margin-top: 2px;
+            line-height: 1;
         }
 
         .period-sticker-value {
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             font-weight: bold;
+            line-height: 1.2;
         }
 
         .header-top {
@@ -87,7 +95,7 @@
             justify-content: center;
             align-items: center;
             padding: 5px 0;
-            margin-top: 20px;
+            margin-top: 15px; /* Justerad för att ge plats åt dekalen */
         }
 
         .header-top h1 {
@@ -165,7 +173,7 @@
             opacity: 0.5;
         }
 
-        /* KOMPAKTA DEKALER */
+        /* KOMPAKTA DEKALER - UTAN IKONER */
         .goals-container {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -173,59 +181,43 @@
             margin-bottom: 10px;
         }
 
-        .goal-item {
-            background: var(--color-sticker-bg);
+        .goal-card {
+            background: #EAE7DF;
             border-radius: 15px;
-            padding: 8px 12px;
-            box-shadow: 4px 4px 8px #c9c7be, -4px -4px 8px #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            border: 1px solid rgba(255,255,255,0.2);
-        }
-
-        .goal-info {
+            padding: 10px 15px;
+            box-shadow: 4px 4px 8px #d1cfc7, -4px -4px 8px #ffffff;
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
-            flex: 1;
+            gap: 4px;
         }
 
-        .goal-item label {
-            font-size: 0.65rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+        .goal-label {
+            font-size: 0.7rem;
+            text-align: center;
             color: var(--text-dark);
-            opacity: 0.7;
-            margin-bottom: -2px;
+            font-weight: normal;
+        }
+
+        .goal-input-wrapper {
+            background: #EAE7DF;
+            border-radius: 12px;
+            box-shadow: inset 3px 3px 6px #d1cfc7, inset -3px -3px 6px #ffffff;
+            display: flex;
+            align-items: center;
+            padding: 5px 10px;
+            gap: 8px;
         }
 
         .sticker-number {
-            font-size: 1.4rem;
+            font-size: 1.2rem;
             font-weight: bold;
             color: var(--text-dark);
             background: transparent;
             border: none;
             width: 100%;
             outline: none;
+            text-align: center;
             padding: 0;
-        }
-
-        .sticker-icon {
-            width: 28px;
-            height: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            opacity: 0.6;
-        }
-
-        .sticker-icon svg {
-            width: 100%;
-            height: 100%;
-            fill: var(--text-dark);
         }
 
         /* Kalendern */
@@ -375,14 +367,14 @@
 <body>
 
 <div class="app-container">
-    <!-- Menstruations-dekal -->
+    <!-- Menstruations-dekal - Kvadratisk design -->
     <div class="period-sticker" onclick="openPeriodModal()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="#B38B74">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#B38B74" style="margin-bottom: 2px;">
             <path d="M12,2C12,2 4,10 4,15C4,19.42 7.58,23 12,23C16.42,23 20,19.42 20,15C20,10 12,2 12,2Z"/>
         </svg>
         <div class="period-sticker-info">
-            <span class="period-sticker-label">Nästa mens</span>
-            <span class="period-sticker-value" id="daysToPeriod">-- dagar</span>
+            <span class="period-sticker-value" id="daysToPeriod">--</span>
+            <span class="period-sticker-label">Dagar kvar</span>
         </div>
     </div>
 
@@ -409,56 +401,34 @@
 
     <section class="goals-container">
         <!-- Träning -->
-        <div class="goal-item">
-            <div class="goal-info">
-                <label>Träning</label>
+        <div class="goal-card">
+            <div class="goal-label">Träningspass</div>
+            <div class="goal-input-wrapper">
                 <input type="number" id="goalWorkouts" class="sticker-number" value="12">
-            </div>
-            <div class="sticker-icon">
-                <svg viewBox="0 0 24 24">
-                    <path d="M12,22C12,22 4,16 4,12C4,8 12,2 12,2C12,2 20,8 20,12C20,16 12,22 12,22M12,5.19C10.1,7.21 6,11.39 6,12C6,14.59 8.69,16.71 12,18.54C15.31,16.71 18,14.59 18,12C18,11.39 13.9,7.21 12,5.19Z"/>
-                </svg>
             </div>
         </div>
         
         <!-- Kost -->
-        <div class="goal-item">
-            <div class="goal-info">
-                <label>Kost</label>
+        <div class="goal-card">
+            <div class="goal-label">Kostdagar</div>
+            <div class="goal-input-wrapper">
                 <input type="number" id="goalFood" class="sticker-number" value="20">
-            </div>
-            <div class="sticker-icon">
-                <svg viewBox="0 0 24 24">
-                    <path d="M12,2L11,4C8,4.5 6,7 6,10C6,14 9,22 12,22C15,22 18,14 18,10C18,7 16,4.5 13,4L12,2Z"/>
-                    <path d="M12,7C11,7 10,8 10,9C10,10 11,11 12,11C13,11 14,10 14,9C14,8 13,7 12,7Z" opacity="0.3"/>
-                </svg>
             </div>
         </div>
 
         <!-- Sömn -->
-        <div class="goal-item">
-            <div class="goal-info">
-                <label>Sömn</label>
+        <div class="goal-card">
+            <div class="goal-label">Sömnnätter</div>
+            <div class="goal-input-wrapper">
                 <input type="number" id="goalSleep" class="sticker-number" value="20">
-            </div>
-            <div class="sticker-icon">
-                <svg viewBox="0 0 24 24">
-                    <path d="M12.1,2.9C10.1,3.4 8.5,4.8 7.6,6.7C7.1,7.8 7,9 7.3,10.2C6.4,10.5 5.6,11.1 5,11.9C4.1,13.1 3.8,14.6 4.1,16.1C4.4,17.6 5.4,18.8 6.8,19.5C8.1,20.1 9.7,20.1 11.1,19.5C12.4,18.8 13.4,17.6 13.8,16.1C13.9,15.7 13.9,15.3 13.9,14.9C15.6,14.6 17,13.6 17.9,12.1C18.8,10.7 19,9 18.5,7.5C18,5.9 16.8,4.7 15.3,4.1C14.3,3.7 13.2,3.6 12.1,3.9L12.1,2.9Z"/>
-                </svg>
             </div>
         </div>
 
         <!-- Steg -->
-        <div class="goal-item">
-            <div class="goal-info">
-                <label>Steg</label>
+        <div class="goal-card">
+            <div class="goal-label">Stegdagar</div>
+            <div class="goal-input-wrapper">
                 <input type="number" id="goalSteps" class="sticker-number" value="25">
-            </div>
-            <div class="sticker-icon">
-                <svg viewBox="0 0 24 24">
-                    <path d="M9,13.5c-1,0-2,.5-2.5,1.5c-.5,1,0,2.5,1,3s2,.5,2.5-1.5s0-2.5-1-3z" transform="rotate(-20 9 16)"/>
-                    <path d="M15,10.5c-1,0-2,.5-2.5,1.5c-.5,1,0,2.5,1,3s2,.5,2.5-1.5s0-2.5-1-3z" transform="rotate(-10 15 13)"/>
-                </svg>
             </div>
         </div>
     </section>
@@ -504,8 +474,8 @@
 <script>
     let viewDate = new Date();
     let selectedDateKey = null;
-    let logs = JSON.parse(localStorage.getItem('lifestyle_logs_v8')) || {};
-    let periodSettings = JSON.parse(localStorage.getItem('period_settings_v1')) || { lastDate: '', cycle: 28 };
+    let logs = JSON.parse(localStorage.getItem('lifestyle_logs_v9')) || {};
+    let periodSettings = JSON.parse(localStorage.getItem('period_settings_v2')) || { lastDate: '', cycle: 28 };
     
     const goals = {
         workouts: document.getElementById('goalWorkouts'),
@@ -515,7 +485,7 @@
     };
 
     function init() {
-        const savedGoals = JSON.parse(localStorage.getItem('lifestyle_goals_v8'));
+        const savedGoals = JSON.parse(localStorage.getItem('lifestyle_goals_v9'));
         if(savedGoals) {
             Object.keys(savedGoals).forEach(key => {
                 if(goals[key]) goals[key].value = savedGoals[key];
@@ -525,12 +495,11 @@
             input.addEventListener('change', () => {
                 const newGoals = {};
                 Object.keys(goals).forEach(key => newGoals[key] = goals[key].value);
-                localStorage.setItem('lifestyle_goals_v8', JSON.stringify(newGoals));
+                localStorage.setItem('lifestyle_goals_v9', JSON.stringify(newGoals));
                 updateSuccess();
             });
         });
 
-        // Init period settings inputs
         if(periodSettings.lastDate) document.getElementById('lastPeriodDate').value = periodSettings.lastDate;
         document.getElementById('cycleLength').value = periodSettings.cycle;
 
@@ -558,30 +527,23 @@
 
         for(let i=0; i<firstDay; i++) grid.appendChild(Object.assign(document.createElement('div'), {className:'day empty'}));
 
-        const today = new Date();
-        today.setHours(0,0,0,0);
-
         for(let d=1; d<=daysInMonth; d++) {
             const currentLoopDate = new Date(year, month, d);
             const dateKey = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
             const dayEl = document.createElement('div');
             dayEl.className = 'day';
 
-            // Markera loggade framsteg
             if(logs[dateKey]) dayEl.classList.add('selected');
 
-            // Beräkna Mens / Ägglossning
             if(periodSettings.lastDate) {
                 const last = new Date(periodSettings.lastDate);
                 const diffTime = currentLoopDate - last;
                 const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
                 const cyclePos = diffDays % periodSettings.cycle;
                 
-                // Mens (första 4 dagarna i cykeln som uppskattning)
                 if(cyclePos >= 0 && cyclePos < 4) {
                     dayEl.classList.add('predicted-period');
                 }
-                // Ägglossning (ca 14 dagar innan nästa mens)
                 if(cyclePos === (periodSettings.cycle - 14)) {
                     dayEl.classList.add('predicted-ovulation');
                 }
@@ -601,7 +563,7 @@
     window.savePeriodSettings = function() {
         periodSettings.lastDate = document.getElementById('lastPeriodDate').value;
         periodSettings.cycle = parseInt(document.getElementById('cycleLength').value) || 28;
-        localStorage.setItem('period_settings_v1', JSON.stringify(periodSettings));
+        localStorage.setItem('period_settings_v2', JSON.stringify(periodSettings));
         document.getElementById('periodModal').style.display = 'none';
         renderCalendar();
         updatePeriodSticker();
@@ -609,7 +571,7 @@
 
     function updatePeriodSticker() {
         if(!periodSettings.lastDate) {
-            document.getElementById('daysToPeriod').textContent = "Ej inställt";
+            document.getElementById('daysToPeriod').textContent = "--";
             return;
         }
         const last = new Date(periodSettings.lastDate);
@@ -623,7 +585,7 @@
         
         const diffTime = nextPeriod - today;
         const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-        document.getElementById('daysToPeriod').textContent = `${diffDays} dagar`;
+        document.getElementById('daysToPeriod').textContent = diffDays;
     }
 
     function openModal(dateKey) {
@@ -644,7 +606,7 @@
         logs[selectedDateKey][type] = !logs[selectedDateKey][type];
         if(!Object.values(logs[selectedDateKey]).some(v => v)) delete logs[selectedDateKey];
         updateModalUI();
-        localStorage.setItem('lifestyle_logs_v8', JSON.stringify(logs));
+        localStorage.setItem('lifestyle_logs_v9', JSON.stringify(logs));
     };
 
     function updateModalUI() {
