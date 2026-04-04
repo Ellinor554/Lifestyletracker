@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Lifestyle & Training Tracker</title>
+    <title>Livsstil & Träningsmål</title>
     <style>
         :root {
-            /* Colors extracted from the provided palette image */
             --color-brown: #B88E76;
             --color-nude: #D9BEAC;
             --color-cream: #F9E8D9;
             --color-beige: #D2C6B5;
             --color-sage: #B4BCAB;
             --color-dusty-rose: #D1B3AB;
+            --color-blue-grey: #94A3B8;
             --bg-light: #FAF9F6;
             --text-main: #4A443F;
             --white: #FFFFFF;
@@ -61,35 +61,35 @@
             text-transform: uppercase;
         }
 
-        /* Stats Section */
         .stats-panel {
             background-color: var(--color-cream);
-            padding: 20px;
+            padding: 25px 20px;
             margin: 15px;
-            border-radius: 16px;
+            border-radius: 20px;
             text-align: center;
         }
 
         .percentage-ring {
-            font-size: 3rem;
-            font-weight: 700;
+            font-size: 4rem;
+            font-weight: 800;
             color: var(--color-brown);
-            margin: 10px 0;
+            margin: 5px 0;
+            line-height: 1;
         }
 
         .stats-label {
             font-size: 0.9rem;
             color: var(--text-main);
-            opacity: 0.8;
+            font-weight: 600;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        /* Goals Config Section */
         .section-title {
             padding: 0 20px;
-            margin-top: 20px;
-            font-size: 1rem;
-            font-weight: 600;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
             color: var(--color-brown);
             display: flex;
             justify-content: space-between;
@@ -98,7 +98,7 @@
 
         .goals-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-columns: 1fr 1fr;
             gap: 10px;
             padding: 15px;
         }
@@ -106,7 +106,7 @@
         .goal-card {
             background: var(--bg-light);
             padding: 12px;
-            border-radius: 12px;
+            border-radius: 15px;
             text-align: center;
             border: 1px solid var(--color-beige);
         }
@@ -114,11 +114,13 @@
         .goal-card label {
             display: block;
             font-size: 0.75rem;
-            margin-bottom: 5px;
-            height: 32px;
+            margin-bottom: 8px;
+            height: 20px;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-weight: 600;
+            color: var(--text-main);
         }
 
         .goal-card input {
@@ -126,35 +128,35 @@
             border: none;
             background: var(--white);
             padding: 8px;
-            border-radius: 6px;
+            border-radius: 8px;
             text-align: center;
-            font-size: 1rem;
+            font-size: 1.1rem;
             color: var(--color-brown);
-            font-weight: bold;
+            font-weight: 800;
+            outline: none;
         }
 
-        /* Calendar Styles */
         .calendar-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 20px;
+            padding: 15px 20px;
             background: var(--color-sage);
             color: white;
-            margin: 0 15px;
-            border-radius: 12px 12px 0 0;
+            margin: 10px 15px 0 15px;
+            border-radius: 15px 15px 0 0;
         }
 
         .calendar-grid {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
-            gap: 5px;
-            padding: 10px;
+            gap: 4px;
+            padding: 12px;
             margin: 0 15px 20px 15px;
             background: var(--white);
             border: 1px solid var(--color-sage);
             border-top: none;
-            border-radius: 0 0 12px 12px;
+            border-radius: 0 0 15px 15px;
         }
 
         .day-name {
@@ -162,7 +164,8 @@
             font-size: 0.7rem;
             font-weight: bold;
             color: var(--color-sage);
-            padding-bottom: 5px;
+            padding-bottom: 8px;
+            text-transform: uppercase;
         }
 
         .calendar-day {
@@ -172,12 +175,16 @@
             align-items: center;
             justify-content: center;
             background: var(--bg-light);
-            border-radius: 8px;
-            font-size: 0.8rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
             position: relative;
             cursor: pointer;
             border: 2px solid transparent;
-            transition: all 0.2s ease;
+            transition: transform 0.1s, background 0.2s;
+        }
+
+        .calendar-day:active {
+            transform: scale(0.95);
         }
 
         .calendar-day.active {
@@ -191,27 +198,28 @@
         }
 
         .day-indicators {
-            display: flex;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
             gap: 2px;
-            margin-top: 2px;
+            margin-top: 4px;
         }
 
         .dot {
-            width: 4px;
-            height: 4px;
+            width: 5px;
+            height: 5px;
             border-radius: 50%;
-            background: #ccc;
         }
 
         .dot.workout { background: var(--color-brown); }
-        .dot.unhealthy { background: #ff7675; }
+        .dot.food { background: var(--color-dusty-rose); }
         .dot.sleep { background: var(--color-sage); }
+        .dot.steps { background: var(--color-blue-grey); }
 
-        /* Modal / Action Sheet */
+        /* Modal */
         .modal-overlay {
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.5);
+            background: rgba(74, 68, 63, 0.7);
             display: none;
             justify-content: center;
             align-items: flex-end;
@@ -222,9 +230,9 @@
             background: var(--white);
             width: 100%;
             max-width: 500px;
-            border-radius: 24px 24px 0 0;
-            padding: 30px 20px;
-            animation: slideUp 0.3s ease-out;
+            border-radius: 30px 30px 0 0;
+            padding: 35px 20px;
+            animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         @keyframes slideUp {
@@ -234,163 +242,177 @@
 
         .modal-header {
             text-align: center;
-            margin-bottom: 20px;
-            font-weight: bold;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            font-weight: 800;
             color: var(--color-brown);
         }
 
         .toggle-group {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 12px;
         }
 
         .toggle-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px;
+            padding: 15px 20px;
             background: var(--bg-light);
-            border-radius: 12px;
-            min-height: 56px;
+            border-radius: 18px;
+            min-height: 60px;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        .toggle-item.checked {
+            background: var(--color-cream);
         }
 
         .btn-close {
             width: 100%;
-            margin-top: 25px;
-            padding: 15px;
+            margin-top: 30px;
+            padding: 18px;
             border: none;
-            border-radius: 12px;
+            border-radius: 18px;
             background: var(--color-brown);
             color: white;
-            font-weight: bold;
-            font-size: 1rem;
-            user-select: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(184, 142, 118, 0.3);
         }
 
-        /* Custom Checkbox Styling */
         .custom-check {
-            width: 28px;
-            height: 28px;
+            width: 32px;
+            height: 32px;
             border: 2px solid var(--color-beige);
-            border-radius: 6px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             background: white;
+            transition: all 0.2s;
         }
+
         .toggle-item.checked .custom-check {
             background: var(--color-brown);
             border-color: var(--color-brown);
         }
+        
         .toggle-item.checked .custom-check::after {
             content: '✓';
             color: white;
-            font-size: 18px;
+            font-size: 20px;
+            font-weight: bold;
         }
 
         footer {
             margin-top: auto;
-            padding: 20px;
+            padding: 30px;
             text-align: center;
             font-size: 0.8rem;
-            color: #999;
+            color: #A0A0A0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
-
-        /* Utilities */
-        .u-mb-10 { margin-bottom: 10px; }
-        .u-mt-20 { margin-top: 20px; }
     </style>
 </head>
 <body>
 
     <div class="app-container">
         <header>
-            <h1>Lifestyle Tracker</h1>
+            <h1>Min Livsstil</h1>
         </header>
 
         <section class="stats-panel">
-            <div class="stats-label">Monthly Success</div>
+            <div class="stats-label">Månadens Framgång</div>
             <div id="totalPercentage" class="percentage-ring">0%</div>
-            <div class="stats-label">Keep going!</div>
+            <div id="motivationalMessage" class="stats-label" style="opacity: 0.7; font-size: 0.8rem; margin-top: 5px;">Dags att logga!</div>
         </section>
 
         <div class="section-title">
-            <span>MONTHLY GOALS</span>
-            <span style="font-size: 0.7rem; color: #999;">TARGET / MONTH</span>
+            <span>DINA MÅNADS-MÅL</span>
+            <span style="font-size: 0.65rem; color: #999;">DAGAR/MÅNAD</span>
         </div>
 
         <section class="goals-grid">
             <div class="goal-card">
-                <label>Workouts</label>
-                <input type="number" id="goalWorkouts" value="12" min="0" max="31">
+                <label>Träningspass</label>
+                <input type="number" id="goalWorkouts" value="12" min="1" max="31">
             </div>
             <div class="goal-card">
-                <label>Unhealthy Foods (Max)</label>
-                <input type="number" id="goalUnhealthy" value="4" min="0" max="31">
+                <label>Kostdagar</label>
+                <input type="number" id="goalFood" value="20" min="1" max="31">
             </div>
             <div class="goal-card">
-                <label>Sleep Goal (Nights)</label>
-                <input type="number" id="goalSleep" value="20" min="0" max="31">
+                <label>Sömnnätter</label>
+                <input type="number" id="goalSleep" value="20" min="1" max="31">
+            </div>
+            <div class="goal-card">
+                <label>Stegdagar</label>
+                <input type="number" id="goalSteps" value="25" min="1" max="31">
             </div>
         </section>
 
         <div id="monthDisplay" class="calendar-header">
-            <button id="prevMonth" style="background:none; border:none; color:white; font-size:1.2rem;">&lsaquo;</button>
-            <span id="currentMonthYear">April 2026</span>
-            <button id="nextMonth" style="background:none; border:none; color:white; font-size:1.2rem;">&rsaquo;</button>
+            <button id="prevMonth" style="background:none; border:none; color:white; font-size:1.8rem; padding: 0 15px;">&lsaquo;</button>
+            <span id="currentMonthYear" style="font-weight: 700; text-transform: capitalize; letter-spacing: 1px;"></span>
+            <button id="nextMonth" style="background:none; border:none; color:white; font-size:1.8rem; padding: 0 15px;">&rsaquo;</button>
         </div>
         <div class="calendar-grid" id="calendarGrid">
-            <!-- JS will populate -->
+            <!-- JS populates -->
         </div>
 
         <footer>
-            Built with care &bull; Stay Healthy
+            Hälsa & Balans &bull; 2026
         </footer>
     </div>
 
     <!-- Daily Log Modal -->
     <div class="modal-overlay" id="modalOverlay">
         <div class="modal-content">
-            <div class="modal-header" id="modalDateTitle">April 3, 2026</div>
+            <div class="modal-header" id="modalDateTitle">Datum</div>
             <div class="toggle-group">
-                <div class="toggle-item" onclick="toggleLog('workout')">
-                    <span>Did you work out?</span>
-                    <div class="custom-check" id="check-workout"></div>
+                <div class="toggle-item" id="toggle-workout" onclick="toggleLog('workout')">
+                    <span>Träningspass genomfört?</span>
+                    <div class="custom-check"></div>
                 </div>
-                <div class="toggle-item" onclick="toggleLog('unhealthy')">
-                    <span>Ate unhealthy food?</span>
-                    <div class="custom-check" id="check-unhealthy"></div>
+                <div class="toggle-item" id="toggle-food" onclick="toggleLog('food')">
+                    <span>Hållit kostmålet?</span>
+                    <div class="custom-check"></div>
                 </div>
-                <div class="toggle-item" onclick="toggleLog('sleep')">
-                    <span>Reached sleep goal?</span>
-                    <div class="custom-check" id="check-sleep"></div>
+                <div class="toggle-item" id="toggle-sleep" onclick="toggleLog('sleep')">
+                    <span>Nått sömnmålet?</span>
+                    <div class="custom-check"></div>
+                </div>
+                <div class="toggle-item" id="toggle-steps" onclick="toggleLog('steps')">
+                    <span>Nått stegmålet?</span>
+                    <div class="custom-check"></div>
                 </div>
             </div>
-            <button class="btn-close" onclick="closeModal()">SAVE & CLOSE</button>
+            <button class="btn-close" onclick="closeModal()">SPARA DAGEN</button>
         </div>
     </div>
 
     <script>
-        // State Management
         let currentDate = new Date();
         let selectedDateKey = null;
         
-        // Data structure: { "YYYY-MM-DD": { workout: bool, unhealthy: bool, sleep: bool } }
-        let logs = JSON.parse(localStorage.getItem('lifestyleLogs')) || {};
+        let logs = JSON.parse(localStorage.getItem('lifestyleLogs_v4')) || {};
         
         const goalInputs = {
             workouts: document.getElementById('goalWorkouts'),
-            unhealthy: document.getElementById('goalUnhealthy'),
-            sleep: document.getElementById('goalSleep')
+            food: document.getElementById('goalFood'),
+            sleep: document.getElementById('goalSleep'),
+            steps: document.getElementById('goalSteps')
         };
 
-        // Initialize App
         function init() {
             renderCalendar();
             calculateSuccess();
             
-            // Event listeners for inputs
             Object.values(goalInputs).forEach(input => {
                 input.addEventListener('change', () => {
                     saveGoals();
@@ -398,22 +420,23 @@
                 });
             });
 
-            // Load saved goals if any
-            const savedGoals = JSON.parse(localStorage.getItem('lifestyleGoals'));
+            const savedGoals = JSON.parse(localStorage.getItem('lifestyleGoals_v4'));
             if (savedGoals) {
-                goalInputs.workouts.value = savedGoals.workouts;
-                goalInputs.unhealthy.value = savedGoals.unhealthy;
-                goalInputs.sleep.value = savedGoals.sleep;
+                goalInputs.workouts.value = savedGoals.workouts || 12;
+                goalInputs.food.value = savedGoals.food || 20;
+                goalInputs.sleep.value = savedGoals.sleep || 20;
+                goalInputs.steps.value = savedGoals.steps || 25;
             }
         }
 
         function saveGoals() {
             const goals = {
                 workouts: goalInputs.workouts.value,
-                unhealthy: goalInputs.unhealthy.value,
-                sleep: goalInputs.sleep.value
+                food: goalInputs.food.value,
+                sleep: goalInputs.sleep.value,
+                steps: goalInputs.steps.value
             };
-            localStorage.setItem('lifestyleGoals', JSON.stringify(goals));
+            localStorage.setItem('lifestyleGoals_v4', JSON.stringify(goals));
         }
 
         function renderCalendar() {
@@ -423,11 +446,10 @@
             const year = currentDate.getFullYear();
             const month = currentDate.getMonth();
             
-            document.getElementById('currentMonthYear').textContent = 
-                new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(currentDate);
+            const monthName = new Intl.DateTimeFormat('sv-SE', { month: 'long', year: 'numeric' }).format(currentDate);
+            document.getElementById('currentMonthYear').textContent = monthName;
 
-            // Weekday headers
-            const days = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+            const days = ['Sön', 'Mån', 'Tis', 'Ons', 'Tor', 'Fre', 'Lör'];
             days.forEach(day => {
                 const dayEl = document.createElement('div');
                 dayEl.className = 'day-name';
@@ -438,71 +460,76 @@
             const firstDay = new Date(year, month, 1).getDay();
             const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-            // Fill empty start days
             for (let i = 0; i < firstDay; i++) {
                 const empty = document.createElement('div');
                 empty.className = 'calendar-day empty';
                 grid.appendChild(empty);
             }
 
-            // Fill actual days
             for (let d = 1; d <= daysInMonth; d++) {
                 const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
                 const dayEl = document.createElement('div');
                 dayEl.className = 'calendar-day';
-                if (logs[dateKey]) dayEl.classList.add('active');
                 
+                const hasWorkout = logs[dateKey]?.workout;
+                const hasFood = logs[dateKey]?.food;
+                const hasSleep = logs[dateKey]?.sleep;
+                const hasSteps = logs[dateKey]?.steps;
+
+                if (hasWorkout || hasFood || hasSleep || hasSteps) {
+                    dayEl.classList.add('active');
+                }
+
                 dayEl.innerHTML = `
                     <span>${d}</span>
                     <div class="day-indicators">
-                        ${logs[dateKey]?.workout ? '<div class="dot workout"></div>' : ''}
-                        ${logs[dateKey]?.unhealthy ? '<div class="dot unhealthy"></div>' : ''}
-                        ${logs[dateKey]?.sleep ? '<div class="dot sleep"></div>' : ''}
+                        ${hasWorkout ? '<div class="dot workout"></div>' : ''}
+                        ${hasFood ? '<div class="dot food"></div>' : ''}
+                        ${hasSleep ? '<div class="dot sleep"></div>' : ''}
+                        ${hasSteps ? '<div class="dot steps"></div>' : ''}
                     </div>
                 `;
                 
-                dayEl.onclick = () => openModal(dateKey, d);
+                dayEl.onclick = () => openModal(dateKey);
                 grid.appendChild(dayEl);
             }
         }
 
-        function openModal(dateKey, dayNum) {
+        function openModal(dateKey) {
             selectedDateKey = dateKey;
             const displayDate = new Date(dateKey);
             document.getElementById('modalDateTitle').textContent = 
-                displayDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+                displayDate.toLocaleDateString('sv-SE', { day: 'numeric', month: 'long' });
             
-            const dayData = logs[dateKey] || { workout: false, unhealthy: false, sleep: false };
+            const dayData = logs[dateKey] || { workout: false, food: false, sleep: false, steps: false };
             
             updateToggleUI('workout', dayData.workout);
-            updateToggleUI('unhealthy', dayData.unhealthy);
+            updateToggleUI('food', dayData.food);
             updateToggleUI('sleep', dayData.sleep);
+            updateToggleUI('steps', dayData.steps);
 
             document.getElementById('modalOverlay').style.display = 'flex';
         }
 
         function updateToggleUI(type, active) {
-            const item = document.getElementById(`check-${type}`).parentElement;
-            if (active) {
-                item.classList.add('checked');
-            } else {
-                item.classList.remove('checked');
-            }
+            const el = document.getElementById(`toggle-${type}`);
+            if (active) el.classList.add('checked');
+            else el.classList.remove('checked');
         }
 
         window.toggleLog = function(type) {
             if (!logs[selectedDateKey]) {
-                logs[selectedDateKey] = { workout: false, unhealthy: false, sleep: false };
+                logs[selectedDateKey] = { workout: false, food: false, sleep: false, steps: false };
             }
             logs[selectedDateKey][type] = !logs[selectedDateKey][type];
             updateToggleUI(type, logs[selectedDateKey][type]);
             
-            // Clean up if all empty
-            if (!logs[selectedDateKey].workout && !logs[selectedDateKey].unhealthy && !logs[selectedDateKey].sleep) {
+            if (!logs[selectedDateKey].workout && !logs[selectedDateKey].food && 
+                !logs[selectedDateKey].sleep && !logs[selectedDateKey].steps) {
                 delete logs[selectedDateKey];
             }
             
-            localStorage.setItem('lifestyleLogs', JSON.stringify(logs));
+            localStorage.setItem('lifestyleLogs_v4', JSON.stringify(logs));
         };
 
         window.closeModal = function() {
@@ -516,37 +543,40 @@
             const month = currentDate.getMonth() + 1;
             const prefix = `${year}-${String(month).padStart(2, '0')}`;
 
-            let actualWorkouts = 0;
-            let actualUnhealthy = 0;
-            let actualSleep = 0;
+            let countWorkout = 0, countFood = 0, countSleep = 0, countSteps = 0;
 
             Object.keys(logs).forEach(key => {
                 if (key.startsWith(prefix)) {
-                    if (logs[key].workout) actualWorkouts++;
-                    if (logs[key].unhealthy) actualUnhealthy++;
-                    if (logs[key].sleep) actualSleep++;
+                    if (logs[key].workout) countWorkout++;
+                    if (logs[key].food) countFood++;
+                    if (logs[key].sleep) countSleep++;
+                    if (logs[key].steps) countSteps++;
                 }
             });
 
-            const targetWorkouts = parseInt(goalInputs.workouts.value) || 1;
-            const targetUnhealthy = parseInt(goalInputs.unhealthy.value) || 0;
+            const targetWorkout = parseInt(goalInputs.workouts.value) || 1;
+            const targetFood = parseInt(goalInputs.food.value) || 1;
             const targetSleep = parseInt(goalInputs.sleep.value) || 1;
+            const targetSteps = parseInt(goalInputs.steps.value) || 1;
 
-            // Percentage calculations
-            // Workout and Sleep are positive goals (more is better)
-            let workoutScore = Math.min(actualWorkouts / targetWorkouts, 1);
-            let sleepScore = Math.min(actualSleep / targetSleep, 1);
+            let workoutScore = Math.min(countWorkout / targetWorkout, 1);
+            let foodScore = Math.min(countFood / targetFood, 1);
+            let sleepScore = Math.min(countSleep / targetSleep, 1);
+            let stepsScore = Math.min(countSteps / targetSteps, 1);
+
+            // Dela med 4 nu när vi har 4 kategorier
+            const total = ((workoutScore + foodScore + sleepScore + stepsScore) / 4) * 100;
+            const finalVal = Math.round(total);
             
-            // Unhealthy is a negative goal (staying below is success)
-            // If they ate more unhealthy than target, they lose score
-            let unhealthyScore = 1;
-            if (actualUnhealthy > targetUnhealthy) {
-                // Penalize for going over
-                unhealthyScore = Math.max(0, 1 - ((actualUnhealthy - targetUnhealthy) / 10)); 
-            }
+            document.getElementById('totalPercentage').textContent = finalVal + "%";
 
-            const total = ((workoutScore + sleepScore + unhealthyScore) / 3) * 100;
-            document.getElementById('totalPercentage').textContent = Math.round(total) + "%";
+            const msgEl = document.getElementById('motivationalMessage');
+            if (finalVal >= 100) msgEl.textContent = "Full pott! Du är en stjärna! 🏆";
+            else if (finalVal > 75) msgEl.textContent = "Otroligt bra jobbat! 💪";
+            else if (finalVal > 50) msgEl.textContent = "Halvvägs till succé! ✨";
+            else if (finalVal > 25) msgEl.textContent = "Snyggt, du är igång! 🌟";
+            else if (finalVal > 0) msgEl.textContent = "Första stegen är tagna! 👣";
+            else msgEl.textContent = "Dags att logga dagens framsteg!";
         }
 
         document.getElementById('prevMonth').onclick = () => {
