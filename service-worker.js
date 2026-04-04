@@ -36,7 +36,7 @@ self.addEventListener('fetch', function(event) {
     caches.match(event.request).then(function(cached) {
       return cached || fetch(event.request).then(function(response) {
         if (response && response.status === 200 && response.type === 'basic') {
-          var responseClone = response.clone();
+          const responseClone = response.clone();
           caches.open(CACHE_NAME).then(function(cache) {
             cache.put(event.request, responseClone);
           });
