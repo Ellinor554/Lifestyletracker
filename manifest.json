@@ -1,11 +1,11 @@
 {
-  "name": "Min Livsstil - Design Edition",
-  "short_name": "Min Livsstil",
+  "name": "Lifestyle",
+  "short_name": "Lifestyle",
   "description": "Din personliga livsstilsspårare för träning, mat, sömn och steg.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#E3E1D9",
-  "theme_color": "#9EAB95",
+  "background_color": "#9FB4A1",
+  "theme_color": "#9FB4A1",
   "orientation": "portrait",
   "icons": [
     {
